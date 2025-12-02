@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Agregar Servicio</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>REGISTRO DE UNIDAD [SERVICIO]</h1>
+
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px;">Servicio creado.</div>
+
+    <form th:action="@{/suboficial/crear-servicio}" method="POST" class="tactical-form">
+        <div class="form-group">
+            <label>NOMBRE SERVICIO:</label>
+            <input type="text" name="nombreServicio" required>
+        </div>
+        <div class="form-group">
+            <label>DESCRIPCION:</label>
+            <textarea name="descripcionServicio" rows="4"></textarea>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">CONFIRMAR</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

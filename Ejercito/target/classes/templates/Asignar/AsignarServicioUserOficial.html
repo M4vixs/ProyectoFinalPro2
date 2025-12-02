@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Asignar Servicio</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>ASIGNAR SERVICIO (TAREA)</h1>
+
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px; margin-bottom:10px;">Servicio asignado correctamente.</div>
+    <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px; margin-bottom:10px;">Error al asignar servicio.</div>
+
+    <form th:action="@{/oficial/asignar-servicio}" method="POST" class="tactical-form">
+        <div class="form-group">
+            <label>ID DEL USUARIO DESTINO:</label>
+            <input type="number" name="idUsuario" required placeholder="Quién realizará la tarea">
+        </div>
+        <div class="form-group">
+            <label>ID DEL SERVICIO:</label>
+            <input type="number" name="idServicio" required placeholder="Qué tarea realizará">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">ASIGNAR TAREA</button>
+            <button type="reset" class="btn-cancel">LIMPIAR</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

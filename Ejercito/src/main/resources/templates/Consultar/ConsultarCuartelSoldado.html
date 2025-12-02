@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Mi Cuartel</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="perfil-usuario">
+    <h1>INFORMACIÓN DE MI CUARTEL</h1>
+
+    <div class="datos">
+        <div th:if="${cuartel != null}">
+            <p><strong>ID Cuartel:</strong> <span th:text="${cuartel.codigo}"></span></p>
+            <p><strong>Nombre:</strong> <span th:text="${cuartel.nombre_cuartel}" style="color: #d69e2e;"></span></p>
+            <p><strong>Ubicación:</strong> <span th:text="${cuartel.ubicacion}"></span></p>
+        </div>
+
+        <div th:if="${cuartel == null}">
+            <p style="color: #e53e3e;">No tienes asignado un Cuartel.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a th:href="@{/soldado/dashboard}" class="btn" style="background:#4a5568; color:white; padding:10px 20px; text-decoration:none;">Volver</a>
+    </div>
+</div>
+</body>
+</html>

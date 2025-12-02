@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Asignar Cuartel</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>ASIGNAR CUARTEL A USUARIO</h1>
+
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px; margin-bottom:10px;">Asignación exitosa.</div>
+    <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px; margin-bottom:10px;">Error al asignar.</div>
+
+    <form th:action="@{/oficial/asignar-cuartel}" method="POST" class="tactical-form">
+        <div class="form-group">
+            <label>ID DEL USUARIO:</label>
+            <input type="number" name="idUsuario" required placeholder="ID del Soldado/Oficial">
+        </div>
+        <div class="form-group">
+            <label>ID DEL CUARTEL:</label>
+            <input type="number" name="idCuartel" required placeholder="ID del Cuartel Destino">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">ASIGNAR</button>
+            <button type="reset" class="btn-cancel">LIMPIAR</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

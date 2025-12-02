@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Login Ejército</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login de Prueba</h2>
+
+    <form th:action="@{/login}" method="post">
+
+        <input type="email" name="username" placeholder="Email" required id="email">
+
+        <input type="password" name="password" placeholder="Contraseña" required id="password">
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <span th:if="${param.error}">Usuario o contraseña incorrectos</span>
+    <span th:if="${param.logout}">Has cerrado sesión correctamente</span>
+
+</div>
+
+</body>
+</html>

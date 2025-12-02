@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Agregar Usuario (Suboficial)</title>
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>REGISTRO DE UNIDAD [USUARIO]</h1>
+
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px;">Usuario creado.</div>
+    <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px;">Error al crear.</div>
+    <div th:if="${param.errorRango}" style="background:#c0392b; color:white; padding:10px;">⛔ No puedes crear Oficiales.</div>
+
+    <form th:action="@{/suboficial/crear-usuario}" method="POST" class="tactical-form">
+
+        <div class="form-group"><label>NOMBRE:</label><input type="text" name="nombre" required></div>
+        <div class="form-group"><label>APELLIDO:</label><input type="text" name="apellido" required></div>
+        <div class="form-group"><label>EMAIL:</label><input type="email" name="email" required></div>
+        <div class="form-group"><label>CONTRASEÑA:</label><input type="password" name="password" required></div>
+
+        <div class="form-group">
+            <label>ROL:</label>
+            <select name="rol" style="width:100%; padding:10px; background:#1a1a1d; color:#d69e2e;">
+                <option value="SOLDADO">Soldado</option>
+                <option value="SUBOFICIAL">Suboficial</option>
+            </select>
+        </div>
+
+        <div class="form-group"><label>ID CUERPO:</label><input type="number" name="idCuerpo" required></div>
+        <div class="form-group"><label>ID COMPAÑÍA:</label><input type="number" name="idCompania" required></div>
+        <div class="form-group"><label>ID CUARTEL:</label><input type="number" name="idCuartel" required></div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">REGISTRAR</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

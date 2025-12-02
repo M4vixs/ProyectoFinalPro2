@@ -1,0 +1,286 @@
+/* Style: Tactical Dark 3D (Militar)
+    Updated: Final Version
+*/
+
+/* =========================================
+   1. CONFIGURACIÓN GLOBAL
+========================================= */
+:root {
+    --bg-color: #1c1f24;
+    --panel-color: #2b3038;
+    --border-color: #4a5568;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent-gold: #d69e2e;
+
+    /* Colores de Botones (Fondo) */
+    --btn-green: #27ae60;
+    --btn-red: #e53e3e;
+    --btn-blue: #3498db;
+    --btn-grey: #4a5568;
+
+    /* Colores de Sombra 3D (Más oscuros) */
+    --shadow-green: #1e8449;
+    --shadow-red: #c0392b;
+    --shadow-blue: #2980b9;
+    --shadow-grey: #2c3e50;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    /* Patrón de fondo táctico */
+    background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-top: 40px;
+    text-align: center;
+}
+
+/* =========================================
+   2. MENÚ DE NAVEGACIÓN
+========================================= */
+.menu-container {
+    background-color: var(--panel-color);
+    border-bottom: 3px solid var(--accent-gold);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    display: inline-block;
+    border-radius: 4px;
+    z-index: 1000;
+}
+
+.menu-container ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+.menu-container > ul > li { position: relative; }
+
+.menu-container a {
+    display: block;
+    padding: 15px 30px;
+    color: var(--text-main);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: background-color 0.3s;
+}
+
+.menu-container > ul > li:hover > a {
+    background-color: var(--accent-gold);
+    color: var(--bg-color);
+}
+
+/* Submenú */
+.submenu ul {
+    position: absolute;
+    top: 100%; left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    background-color: var(--panel-color);
+    min-width: 220px;
+    border: 1px solid var(--accent-gold);
+    border-top: none;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.8);
+    flex-direction: column;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease-in-out;
+}
+.submenu:hover ul {
+    opacity: 1; visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+.submenu ul li { border-bottom: 1px solid var(--border-color); }
+.submenu ul li a {
+    text-align: center; font-size: 0.85rem; padding: 12px 10px;
+    background-color: #23272e;
+}
+.submenu ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--accent-gold);
+}
+
+/* =========================================
+   3. PANELES Y TARJETAS
+========================================= */
+hr {
+    width: 80%; border: 0; height: 1px;
+    background-image: linear-gradient(to right, transparent, var(--border-color), transparent);
+    margin: 40px 0;
+}
+.perfil-usuario, .container {
+    width: 100%; max-width: 800px;
+    display: flex; flex-direction: column;
+    align-items: center; margin: 0 auto;
+}
+.perfil-usuario h1 {
+    color: var(--accent-gold); text-transform: uppercase;
+    border-bottom: 2px solid var(--accent-gold);
+    padding-bottom: 10px; margin-bottom: 30px;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(214, 158, 46, 0.3);
+}
+.datos {
+    width: 100%; background-color: rgba(43, 48, 56, 0.8);
+    border: 1px solid var(--border-color);
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+.datos p {
+    display: flex; justify-content: center; align-items: center;
+    gap: 10px; padding: 12px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+.datos strong { color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; }
+.datos span { color: var(--accent-gold); font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.1rem; }
+
+/* =========================================
+   4. FORMULARIOS E INPUTS
+========================================= */
+.form-container {
+    width: 100%; max-width: 700px;
+    margin: 40px auto; padding: 20px; text-align: left;
+}
+.tactical-form {
+    background-color: var(--panel-color);
+    border: 3px solid var(--border-color);
+    padding: 30px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    border-left: 8px solid var(--accent-gold);
+}
+.form-group {
+    margin-bottom: 25px; padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-color);
+}
+.form-group label {
+    display: block; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: bold;
+    margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* ESTILO UNIFICADO DE INPUTS */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: #1a1a1d; /* Fondo oscuro */
+    color: var(--accent-gold); /* Texto dorado */
+    border: 1px solid var(--border-color);
+    border-radius: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--accent-gold);
+    box-shadow: 0 0 8px rgba(214, 158, 46, 0.3);
+}
+
+/* =========================================
+   5. BOTONES 3D (ESTILO UNIFICADO)
+========================================= */
+button, .btn, .btn-submit, .btn-cancel, .logout-link {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+    transition: all 0.1s ease; /* Rápido para efecto clic */
+
+    padding: 12px 25px;
+    font-size: 0.9rem;
+    color: #ffffff !important; /* Texto blanco siempre */
+    position: relative;
+    top: 0;
+}
+
+/* COLOR VERDE (Confirmar / Guardar / Asignar) */
+button, .btn, .btn-submit {
+    background-color: var(--btn-green);
+    box-shadow: 0 4px 0 var(--shadow-green); /* Sombra 3D Verde */
+}
+button:hover, .btn:hover, .btn-submit:hover {
+    background-color: #2ecc71;
+    top: -2px; /* Se levanta */
+    box-shadow: 0 6px 0 var(--shadow-green);
+}
+button:active, .btn:active, .btn-submit:active {
+    top: 2px; /* Se hunde */
+    box-shadow: 0 0 0 var(--shadow-green);
+}
+
+/* COLOR ROJO (Eliminar / Salir) */
+.btn-danger, .logout-link {
+    background-color: var(--btn-red) !important;
+    box-shadow: 0 4px 0 var(--shadow-red) !important;
+}
+.btn-danger:hover, .logout-link:hover {
+    background-color: #ff6b6b !important;
+    top: -2px;
+    box-shadow: 0 6px 0 var(--shadow-red) !important;
+}
+.btn-danger:active, .logout-link:active {
+    top: 2px;
+    box-shadow: 0 0 0 var(--shadow-red) !important;
+}
+
+/* COLOR AZUL (Buscar / Limpiar) */
+.btn-cancel, .btn-search {
+    background-color: var(--btn-blue) !important;
+    box-shadow: 0 4px 0 var(--shadow-blue) !important;
+}
+.btn-cancel:hover, .btn-search:hover {
+    background-color: #5dade2 !important;
+    top: -2px;
+    box-shadow: 0 6px 0 var(--shadow-blue) !important;
+}
+.btn-cancel:active, .btn-search:active {
+    top: 2px;
+    box-shadow: 0 0 0 var(--shadow-blue) !important;
+}
+
+/* COLOR GRIS (Volver) */
+a.btn {
+    background-color: var(--btn-grey) !important;
+    box-shadow: 0 4px 0 var(--shadow-grey) !important;
+}
+a.btn:hover {
+    background-color: #5a6b85 !important;
+    top: -2px;
+    box-shadow: 0 6px 0 var(--shadow-grey) !important;
+}
+a.btn:active {
+    top: 2px;
+    box-shadow: 0 0 0 var(--shadow-grey) !important;
+}
+
+/* Contenedor de botones */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* =========================================
+   6. LISTA DE SERVICIOS
+========================================= */
+.servicio-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--border-color); }

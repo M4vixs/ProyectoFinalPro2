@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Mi Compañía</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="perfil-usuario">
+    <h1>INFORMACIÓN DE MI COMPAÑÍA</h1>
+
+    <div class="datos">
+        <div th:if="${compania != null}">
+            <p><strong>ID Compañía:</strong> <span th:text="${compania.codigo}"></span></p>
+            <p><strong>Denominación:</strong> <span th:text="${compania.denominacion_compania}" style="color: #d69e2e;"></span></p>
+        </div>
+
+        <div th:if="${compania == null}">
+            <p style="color: #e53e3e;">No tienes asignada una Compañía.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a th:href="@{/soldado/dashboard}" class="btn" style="background:#4a5568; color:white; padding:10px 20px; text-decoration:none;">Volver</a>
+    </div>
+</div>
+</body>
+</html>

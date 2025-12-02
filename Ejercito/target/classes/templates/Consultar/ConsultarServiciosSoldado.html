@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Auditoría de Servicios</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="container" style="max-width: 800px; margin: 0 auto;">
+
+    <section class="perfil-usuario">
+        <h1>Consultar Servicios de Tropa</h1>
+
+        <form th:action="@{/suboficial/auditoria-servicios}" method="get" class="datos" style="text-align: center;">
+            <div style="padding: 20px;">
+                <input type="number" name="idBusqueda" placeholder="Ingrese ID del Soldado" required style="padding: 10px; width: 250px;">
+                <button type="submit" class="btn" style="padding: 10px 20px; background-color: #8e44ad; color: white; border: none; cursor: pointer;">BUSCAR</button>
+            </div>
+        </form>
+
+        <div th:if="${error}" style="color: #e53e3e; background: rgba(229,62,62,0.1); padding: 15px; border: 1px solid #e53e3e; margin-bottom: 20px; font-weight: bold; text-align: center;">
+            <span th:text="${error}"></span>
+        </div>
+    </section>
+
+    <section class="perfil-usuario" th:if="${resultadoUsuario != null}" style="margin-top: 30px; border: 2px solid #8e44ad;">
+        <h2 style="color: #8e44ad;">
+            Hoja de Servicios: <span th:text="${resultadoUsuario.nombre} + ' ' + ${resultadoUsuario.apellido}" style="color: white;"></span>
+        </h2>
+
+        <div class="datos">
+            <p th:if="${#lists.isEmpty(listaServicios)}" style="text-align: center; padding: 20px;">
+                Este soldado no tiene servicios asignados.
+            </p>
+
+            <div th:each="servicio : ${listaServicios}" style="border-bottom: 1px solid #555; padding: 15px;">
+
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong th:text="${servicio.nombre_servicio}" style="color: #d69e2e; font-size: 1.1em;"></strong>
+                        <br>
+                        <span th:text="${servicio.descripcion}" style="color: #ccc;"></span>
+                    </div>
+
+                    <div th:if="${#strings.contains(servicio.descripcion, 'REALIZADO')}">
+                        <span style="background: #27ae60; color: white; padding: 5px 10px; border-radius: 4px; font-size: 0.8em;">COMPLETADO</span>
+                    </div>
+                    <div th:unless="${#strings.contains(servicio.descripcion, 'REALIZADO')}">
+                        <span style="background: #c0392b; color: white; padding: 5px 10px; border-radius: 4px; font-size: 0.8em;">PENDIENTE</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

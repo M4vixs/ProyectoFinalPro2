@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Panel Suboficial</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+
+<hr>
+
+<div class="perfil-usuario">
+    <h1>Bienvenido Suboficial</h1>
+
+    <div class="datos">
+        <p><strong>ID:</strong> <span th:text="${usuario.codigo}"></span></p>
+        <p><strong>Nombre:</strong> <span th:text="${usuario.nombre}"></span></p>
+        <p><strong>Apellido:</strong> <span th:text="${usuario.apellido}"></span></p>
+        <p><strong>Rol:</strong> <span th:text="${usuario.tipoUser}"></span></p>
+        <p><strong>Cuerpo:</strong> <span th:text="${usuario.tipoCuerpo?.denominacion_cuerpo} ?: 'Sin Asignar'"></span></p>
+        <p><strong>Compañía:</strong> <span th:text="${usuario.comp?.denominacion_compania} ?: 'Sin Asignar'"></span></p>
+        <p><strong>Cuartel:</strong> <span th:text="${usuario.cuart?.nombre_cuartel} ?: 'Sin Asignar'"></span></p>
+    </div>
+</div>
+
+<br>
+
+<div class="perfil-usuario">
+    <h1>Mis Servicios Asignados</h1>
+
+    <div class="datos">
+        <p th:if="${#lists.isEmpty(servicios)}" style="justify-content: center;">No tienes servicios asignados.</p>
+
+        <div th:each="servicio : ${servicios}" style="border-bottom: 1px solid #4a5568; padding: 10px 0;">
+
+            <p style="border:none;">
+                <strong th:text="${servicio.nombre_servicio}">Guardia</strong>
+                <span th:text="${servicio.descripcion}">[PENDIENTE]</span>
+            </p>
+
+            <div th:unless="${#strings.contains(servicio.descripcion, '[REALIZADO')}" style="text-align: center; margin-top: 5px;">
+                <form th:action="@{/suboficial/marcar-realizado}" method="post">
+                    <input type="hidden" name="idUsuario" th:value="${usuario.codigo}">
+                    <input type="hidden" name="idServicio" th:value="${servicio.codigo}">
+                    <button type="submit" style="background-color: #27ae60; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer;">
+                        ✔ MARCAR REALIZADO
+                    </button>
+                </form>
+            </div>
+
+            <div th:if="${#strings.contains(servicio.descripcion, '[REALIZADO')}" style="text-align: center;">
+                <span style="color: #27ae60; font-weight: bold;">✅ COMPLETADO</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

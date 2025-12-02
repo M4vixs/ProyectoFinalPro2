@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Eliminacion</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="perfil-usuario">
+    <h1>PANEL DE ELIMINACIÓN</h1>
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px;">Eliminación exitosa.</div>
+    <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px;">Error al eliminar.</div>
+</div>
+
+
+<div class="container" style="max-width: 800px; margin: 0 auto;">
+    <section id="baja-usuario" class="perfil-usuario" style="margin-top: 30px; border: 1px solid #e53e3e;">
+        <h2 style="color: #e53e3e;">Dar de Baja Soldado</h2>
+        <form th:action="@{/suboficial/eliminar-usuario}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idUsuario" required placeholder="ID del Soldado/Suboficial" style="flex:1; padding: 8px;">
+                <button type="submit" class="btn" style="background-color: #e53e3e; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+    <section class="perfil-usuario" style="margin-top: 30px;">
+        <h2>Eliminar Servicio</h2>
+        <form th:action="@{/suboficial/eliminar-servicio}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idServicio" required placeholder="ID del Servicio" style="flex:1; padding: 8px;">
+                <button type="submit" class="btn" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Bajas</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+
+<hr>
+
+<div class="perfil-usuario">
+    <h1>PANEL DE ELIMINACIÓN</h1>
+
+    <div th:if="${param.exito}" style="background-color: #27ae60; color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        ✅ Eliminación exitosa.
+    </div>
+    <div th:if="${param.error}" style="background-color: #e53e3e; color: white; padding: 10px; border-radius: 5px; margin-bottom: 10px;">
+        ❌ Error al eliminar. Verifica el ID y que no tenga datos asociados.
+    </div>
+
+    <p style="color: #e53e3e; font-weight: bold;">⚠ PRECAUCIÓN: Estas acciones son irreversibles.</p>
+</div>
+
+<div class="container" style="max-width: 800px; margin: 0 auto; padding-bottom: 50px;">
+
+    <section id="baja-usuario" class="perfil-usuario" style="margin-top: 30px; border: 1px solid #e53e3e;">
+        <h2 style="color: #e53e3e;">Dar de Baja Usuario</h2>
+        <form th:action="@{/oficial/eliminar-usuario}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idUsuario" required placeholder="ID del Usuario" style="flex:1; padding: 8px;">
+                <button type="submit" style="background-color: #e53e3e; color: white; border: none; padding: 8px 15px; cursor: pointer; font-weight:bold;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="baja-cuerpo" class="perfil-usuario" style="margin-top: 30px;">
+        <h2>Eliminar Cuerpo</h2>
+        <form th:action="@{/oficial/eliminar-cuerpo}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idCuerpo" required placeholder="ID del Cuerpo" style="flex:1; padding: 8px;">
+                <button type="submit" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="baja-compania" class="perfil-usuario" style="margin-top: 30px;">
+        <h2>Eliminar Compañía</h2>
+        <form th:action="@{/oficial/eliminar-compania}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idCompania" required placeholder="ID de la Compañía" style="flex:1; padding: 8px;">
+                <button type="submit" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="baja-cuartel" class="perfil-usuario" style="margin-top: 30px;">
+        <h2>Eliminar Cuartel</h2>
+        <form th:action="@{/oficial/eliminar-cuartel}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idCuartel" required placeholder="ID del Cuartel" style="flex:1; padding: 8px;">
+                <button type="submit" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+    <section id="baja-servicio" class="perfil-usuario" style="margin-top: 30px;">
+        <h2>Eliminar Servicio</h2>
+        <form th:action="@{/oficial/eliminar-servicio}" method="post" class="datos" style="text-align: left;">
+            <div style="display:flex; gap:10px; padding:10px;">
+                <input type="number" name="idServicio" required placeholder="ID del Servicio" style="flex:1; padding: 8px;">
+                <button type="submit" style="background-color: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer;">ELIMINAR</button>
+            </div>
+        </form>
+    </section>
+
+</div>
+
+</body>
+</html>

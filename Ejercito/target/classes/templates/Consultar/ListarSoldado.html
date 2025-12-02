@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de Soldados</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="container" style="max-width: 900px; margin: 0 auto;">
+    <section class="perfil-usuario">
+        <h1>LISTADO DE SOLDADOS</h1>
+
+        <div class="datos" style="text-align: left;">
+
+            <table style="width: 100%; border-collapse: collapse; color: #e2e8f0;">
+                <thead>
+                <tr style="border-bottom: 2px solid #d69e2e; color: #d69e2e;">
+                    <th style="padding: 10px; text-align: left;">ID</th>
+                    <th style="padding: 10px; text-align: left;">NOMBRE</th>
+                    <th style="padding: 10px; text-align: left;">APELLIDO</th>
+                    <th style="padding: 10px; text-align: left;">EMAIL</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="soldado : ${tropa}" style="border-bottom: 1px solid #4a5568;">
+                    <td th:text="${soldado.codigo}" style="padding: 10px; font-weight: bold;">1</td>
+                    <td th:text="${soldado.nombre}" style="padding: 10px;">Juan</td>
+                    <td th:text="${soldado.apellido}" style="padding: 10px;">Pérez</td>
+                    <td th:text="${soldado.email}" style="padding: 10px;">juan@mail.com</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:if="${#lists.isEmpty(tropa)}" style="padding: 20px; text-align: center; color: #999;">
+                No se encontraron soldados registrados.
+            </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a th:href="@{/suboficial/dashboard}" class="btn" style="background-color: #4a5568; color: white; padding: 10px 20px; text-decoration: none;">VOLVER</a>
+        </div>
+
+    </section>
+</div>
+
+</body>
+</html>

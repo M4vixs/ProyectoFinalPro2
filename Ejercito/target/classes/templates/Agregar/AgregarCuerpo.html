@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Agregar Cuerpo</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>REGISTRO DE UNIDAD [CUERPO]</h1>
+
+    <form th:action="@{/oficial/crear-cuerpo}" method="POST" class="tactical-form">
+
+        <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px; margin-bottom:10px;">Cuerpo creado con éxito.</div>
+        <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px; margin-bottom:10px;">Error al crear.</div>
+
+        <div class="form-group">
+            <label for="denominacionCuerpo">DENOMINACION CUERPO</label>
+            <input type="text" id="denominacionCuerpo" name="denominacion_cuerpo" required placeholder="Ej: Infantería">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">CONFIRMAR REGISTRO</button>
+            <button type="reset" class="btn-cancel">LIMPIAR CAMPOS</button>
+        </div>
+    </form>
+</div>
+</body>
+</html>

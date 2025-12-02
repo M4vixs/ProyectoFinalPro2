@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consultar Usuario</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+
+<hr>
+
+<div class="container" style="max-width: 800px; margin: 0 auto;">
+
+    <section class="perfil-usuario">
+        <h1>Consultar Usuario por ID</h1>
+        <form th:action="@{/oficial/consultar-usuario}" method="get" class="datos" style="text-align: center;">
+            <div style="padding: 20px;">
+                <input type="number" name="idBusqueda" placeholder="Ingrese ID del usuario" required style="padding: 10px; width: 200px;">
+                <button type="submit" class="btn" style="padding: 10px 20px; background-color: #3498db; color: white; border: none; cursor: pointer;">BUSCAR</button>
+            </div>
+        </form>
+
+        <div th:if="${error}" style="color: #e53e3e; font-weight: bold; text-align: center; margin-bottom: 20px;">
+            <span th:text="${error}"></span>
+        </div>
+    </section>
+
+    <section class="perfil-usuario" th:if="${resultado != null}" style="margin-top: 30px; border: 2px solid #d69e2e;">
+        <h2 style="color: #d69e2e;">Datos del Usuario Encontrado</h2>
+        <div class="datos">
+            <p><strong>ID:</strong> <span th:text="${resultado.codigo}"></span></p>
+            <p><strong>Nombre:</strong> <span th:text="${resultado.nombre}"></span></p>
+            <p><strong>Apellido:</strong> <span th:text="${resultado.apellido}"></span></p>
+            <p><strong>Email:</strong> <span th:text="${resultado.email}"></span></p>
+            <p><strong>Rol:</strong> <span th:text="${resultado.tipoUser}"></span></p>
+            <p><strong>Cuerpo:</strong> <span th:text="${resultado.tipoCuerpo?.denominacion_cuerpo} ?: 'Sin Asignar'"></span></p>
+            <p><strong>Compañía:</strong> <span th:text="${resultado.comp?.denominacion_compania} ?: 'Sin Asignar'"></span></p>
+            <p><strong>Cuartel:</strong> <span th:text="${resultado.cuart?.nombre_cuartel} ?: 'Sin Asignar'"></span></p>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>

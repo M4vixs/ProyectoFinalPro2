@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="navbar-maestra" class="menu-container">
+    <ul>
+
+        <li>
+            <a th:href="@{/soldado/dashboard}" th:if="${usuario.tipoUser == 'SOLDADO'}">Inicio</a>
+            <a th:href="@{/suboficial/dashboard}" th:if="${usuario.tipoUser == 'SUBOFICIAL'}">Inicio</a>
+            <a th:href="@{/oficial/dashboard}" th:if="${usuario.tipoUser == 'OFICIAL'}">Inicio</a>
+        </li>
+
+        <li class="submenu" th:if="${usuario.tipoUser == 'OFICIAL' or usuario.tipoUser == 'SUBOFICIAL'}">
+            <a href="#">Agregar ▾</a>
+            <ul>
+                <th:block th:if="${usuario.tipoUser == 'OFICIAL'}">
+                    <li><a th:href="@{/oficial/form-agregar-usuario}">Usuario</a></li>
+                    <li><a th:href="@{/oficial/form-agregar-cuerpo}">Cuerpo</a></li>
+                    <li><a th:href="@{/oficial/form-agregar-compania}">Compañía</a></li>
+                    <li><a th:href="@{/oficial/form-agregar-cuartel}">Cuartel</a></li>
+                </th:block>
+
+                <th:block th:if="${usuario.tipoUser == 'SUBOFICIAL'}">
+                    <li><a th:href="@{/suboficial/form-agregar-usuario}">Usuario</a></li>
+                    <li><a th:href="@{/suboficial/form-crear-servicio}">Servicio</a></li>
+                </th:block>
+
+                <li>
+                    <a th:href="@{/oficial/form-agregar-servicio}" th:if="${usuario.tipoUser == 'OFICIAL'}">Servicio</a>
+                </li>
+            </ul>
+        </li>
+
+        <li class="submenu">
+            <a href="#">Consultar ▾</a>
+            <ul>
+                <li>
+                    <a th:href="@{/oficial/consultar-usuario}" th:if="${usuario.tipoUser == 'OFICIAL'}">Usuario</a>
+                </li>
+
+                <th:block th:if="${usuario.tipoUser == 'SUBOFICIAL'}">
+                    <ul>
+                        <li><a th:href="@{/suboficial/consultar-soldado}">Soldado (ID)</a></li>
+                        <li><a th:href="@{/suboficial/consultar-servicio}">Servicios (ID)</a></li>
+                        <li><a th:href="@{/suboficial/auditoria-servicios}">Buscar Servicios</a></li>
+
+                    </ul>
+                </th:block>
+
+
+                <th:block th:if="${usuario.tipoUser == 'OFICIAL'}">
+                    <ul>
+                        <li><a th:href="@{/oficial/consultar-cuerpo}">Cuerpo</a></li>
+                        <li><a th:href="@{/oficial/consultar-compania}">Compañía</a></li>
+                        <li><a th:href="@{/oficial/consultar-cuartel}">Cuartel</a></li>
+                        <li><a th:href="@{/oficial/consultar-servicio}">Servicio</a></li>
+                    </ul>
+                </th:block>
+
+                <th:block th:if="${usuario.tipoUser == 'SOLDADO'}">
+                    <li><a th:href="@{/soldado/consultar-cuerpo}">Mi Cuerpo</a></li>
+                    <li><a th:href="@{/soldado/consultar-compania}">Mi Compañía</a></li>
+                    <li><a th:href="@{/soldado/consultar-cuartel}">Mi Cuartel</a></li>
+                </th:block>
+            </ul>
+        </li>
+
+        <li class="submenu" th:if="${usuario.tipoUser == 'OFICIAL' or usuario.tipoUser == 'SUBOFICIAL'}">
+            <a href="#">Asignar ▾</a>
+            <ul>
+                <th:block th:if="${usuario.tipoUser == 'OFICIAL'}">
+                    <li><a th:href="@{/oficial/form-asignar-cuartel}">Cuartel a Usuario</a></li>
+                    <li><a th:href="@{/oficial/form-asignar-compania}">Compañía a Usuario</a></li>
+                    <li><a th:href="@{/oficial/form-asignar-cuerpo}">Cuerpo a Usuario</a></li>
+                    <li><a th:href="@{/oficial/form-asignar-servicio}">Servicio a Usuario</a></li>
+                </th:block>
+
+                <th:block th:if="${usuario.tipoUser == 'SUBOFICIAL'}">
+                    <li><a th:href="@{/suboficial/form-asignar-servicio}">Servicio a Soldado</a></li>
+                </th:block>
+            </ul>
+        </li>
+
+        <a th:href="@{/oficial/panel-eliminacion}" th:if="${usuario.tipoUser == 'OFICIAL'}">Eliminar</a>
+        <a th:href="@{/suboficial/panel-eliminacion}" th:if="${usuario.tipoUser == 'SUBOFICIAL'}">Eliminar</a>
+
+        <li class="logout-button">
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="logout-link" style="background:none; border:none; cursor:pointer; font:inherit; color: inherit; text-transform: uppercase;">
+                    SALIR 🚨
+                </button>
+            </form>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>

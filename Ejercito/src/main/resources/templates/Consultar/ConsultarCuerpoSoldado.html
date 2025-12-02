@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><title>Mi Cuerpo</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="perfil-usuario">
+    <h1>INFORMACIÓN DE MI CUERPO</h1>
+
+    <div class="datos">
+        <div th:if="${cuerpo != null}">
+            <p><strong>ID Cuerpo:</strong> <span th:text="${cuerpo.codigo}"></span></p>
+            <p><strong>Denominación:</strong> <span th:text="${cuerpo.denominacion_cuerpo}" style="color: #d69e2e;"></span></p>
+        </div>
+
+        <div th:if="${cuerpo == null}">
+            <p style="color: #e53e3e;">No tienes asignado un Cuerpo.</p>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a th:href="@{/soldado/dashboard}" class="btn" style="background:#4a5568; color:white; padding:10px 20px; text-decoration:none;">Volver</a>
+    </div>
+</div>
+</body>
+</html>

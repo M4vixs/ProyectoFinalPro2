@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <title>Asignar Servicio (Suboficial)</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar-maestra}"></div>
+<hr>
+
+<div class="form-container">
+    <h1>ASIGNAR SERVICIO A TROPA</h1>
+
+    <div th:if="${param.exito}" style="background:#27ae60; color:white; padding:10px; margin-bottom:10px; border-radius:4px;">
+        ✅ Servicio asignado correctamente.
+    </div>
+
+    <div th:if="${param.error}" style="background:#e53e3e; color:white; padding:10px; margin-bottom:10px; border-radius:4px;">
+        ❌ Error: Verifica que el Usuario y el Servicio existan.
+    </div>
+
+    <div th:if="${param.errorRango}" style="background:#c0392b; color:white; padding:10px; margin-bottom:10px; border-radius:4px; border: 2px solid #ff0000;">
+        ⛔ ACCESO DENEGADO: No tienes rango suficiente para asignar tareas a un OFICIAL.
+    </div>
+
+    <form th:action="@{/suboficial/asignar-servicio}" method="POST" class="tactical-form">
+
+        <div class="form-group">
+            <label>ID DEL USUARIO DESTINO:</label>
+            <input type="number" name="idUsuario" required placeholder="ID del Soldado/Suboficial">
+        </div>
+
+        <div class="form-group">
+            <label>ID DEL SERVICIO:</label>
+            <input type="number" name="idServicio" required placeholder="ID de la Tarea">
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">ASIGNAR</button>
+            <button type="reset" class="btn-cancel">LIMPIAR</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+/* =========================================
+   LOGIN TÁCTICO - ESTILO MILITAR
+   Basado en CascadeStyleSheet.css
+========================================= */
+
+/* 1. VARIABLES (Mismas que tu archivo principal) */
+:root {
+    --tactical-bg: #1c1f24;
+    --tactical-panel: #2b3038;
+    --tactical-border: #4a5568;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --accent-gold: #d69e2e;
+    --alert-red: #e53e3e;
+    --success-green: #27ae60;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. FONDO DE PANTALLA (Igual al menú) */
+body {
+    background-color: var(--tactical-bg);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+
+    /* Patrón de grilla táctica */
+    background-image:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+
+    /* Centrado absoluto del cuadro de login */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 3. CAJA DE LOGIN (Estilo Ficha Táctica) */
+.login-box {
+    background-color: var(--tactical-panel);
+    width: 100%;
+    max-width: 400px; /* No muy ancho */
+    padding: 40px;
+
+    /* Bordes estilo militar */
+    border: 1px solid var(--tactical-border);
+    border-top: 4px solid var(--accent-gold); /* Barra superior dorada */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6); /* Sombra profunda */
+
+    text-align: center;
+}
+
+/* Título del Login */
+.login-box h2 {
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-size: 1.5rem;
+    border-bottom: 1px dashed var(--tactical-border);
+    padding-bottom: 15px;
+    text-shadow: 0 0 10px rgba(214, 158, 46, 0.2);
+}
+
+/* 4. FORMULARIO E INPUTS */
+.login-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre inputs */
+}
+
+/* Estilo de los campos de texto (Igual a tu .form-group input) */
+.login-box input[type="text"],
+.login-box input[type="password"],
+.login-box input[type="email"] {
+    background-color: #1a1a1d; /* Fondo casi negro */
+    border: 1px solid var(--tactical-border);
+    color: var(--accent-gold); /* Texto dorado al escribir */
+    padding: 12px 15px;
+    font-family: 'Courier New', monospace; /* Letra tipo máquina */
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Efecto al hacer clic en el input */
+.login-box input:focus {
+    border-color: var(--accent-gold);
+    box-shadow: 0 0 8px rgba(214, 158, 46, 0.3);
+}
+
+/* Placeholder (texto de ayuda) */
+.login-box input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.6;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* 5. BOTÓN DE ENTRAR */
+.login-box button {
+    background-color: var(--accent-gold);
+    color: var(--tactical-bg); /* Texto oscuro sobre fondo dorado */
+    border: none;
+    padding: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.login-box button:hover {
+    background-color: #b7791f; /* Dorado más oscuro */
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(214, 158, 46, 0.4);
+}
+
+/* 6. MENSAJES DE ERROR / ÉXITO */
+.login-box div span {
+    display: block;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 3px;
+}
+
+/* Mensaje de Error (Rojo) */
+span[th\:if*="param.error"] {
+    color: #ffadad;
+    background-color: rgba(229, 62, 62, 0.2); /* Fondo rojo transparente */
+    border: 1px solid var(--alert-red);
+}
+
+/* Mensaje de Logout (Verde) */
+span[th\:if*="param.logout"] {
+    color: #9ae6b4;
+    background-color: rgba(39, 174, 96, 0.2); /* Fondo verde transparente */
+    border: 1px solid var(--success-green);
+}
